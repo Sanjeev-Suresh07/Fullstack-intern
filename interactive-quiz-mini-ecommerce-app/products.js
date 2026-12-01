@@ -1,0 +1,23 @@
+// Made-up products. Prices are plain numbers in rupees; the ₹ sign is added only when shown.
+const products = [
+  { id: 1, name: "Nova RGB Keyboard", category: "Peripherals", price: 2499, image: "keyboard",
+    imageText: "Keyboard with colourful lit keys", description: "Mechanical keys with RGB lighting." },
+  { id: 2, name: "Dart Gaming Mouse", category: "Peripherals", price: 999, image: "mouse",
+    imageText: "Gaming mouse with a glowing outline", description: "Light, fast and easy to grip." },
+  { id: 3, name: "Glide XL Desk Mat", category: "Peripherals", price: 499, image: "mat",
+    imageText: "Wide desk mat with a neon mountain design", description: "Wide, smooth mat for mouse and keyboard." },
+  { id: 4, name: "Echo Surround Headset", category: "Audio and streaming", price: 2999, image: "headset",
+    imageText: "Over-ear headset with a microphone", description: "Surround sound with a clear mic." },
+  { id: 5, name: "Cast Streaming Microphone", category: "Audio and streaming", price: 3499, image: "microphone",
+    imageText: "Desktop microphone on a stand", description: "Plug-in USB mic for streams and videos." },
+  { id: 6, name: "Focus HD Webcam", category: "Audio and streaming", price: 1999, image: "webcam",
+    imageText: "Round webcam on a clip", description: "Sharp 1080p video for your face cam." },
+  { id: 7, name: "Twin View Dual Monitors", category: "Setup", price: 17999, image: "monitors",
+    imageText: "Two monitors side by side", description: "Two 24-inch screens for game and chat." },
+  { id: 8, name: "Pulse RGB Light Bars", category: "Setup", price: 1499, image: "lights",
+    imageText: "Pair of glowing light bars", description: "Colour-changing lights for your room." },
+  { id: 9, name: "Throne Gaming Chair", category: "Setup", price: 9999, image: "chair",
+    imageText: "High-back gaming chair on wheels", description: "High back with neck and arm support." },
+  { id: 10, name: "Command Gaming Desk", category: "Setup", price: 7999, image: "desk",
+    imageText: "Gaming desk with a screen on top", description: "Strong, roomy desk with a glowing edge." },
+];

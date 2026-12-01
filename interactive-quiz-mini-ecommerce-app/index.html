@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jadeforge Gear is a demo gaming shop with a working cart. Nothing is sold.">
+  <title>Jadeforge Gear | Gaming Shop</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Apply the saved theme before the page is drawn, so it does not flash -->
+  <script>
+    try {
+      if (localStorage.getItem("jadeGearTheme") === "light") document.documentElement.dataset.theme = "light";
+    } catch (e) {}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to products</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        Jadeforge <span>Gear</span>
+      </a>
+      <div class="tools">
+        <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="true" aria-label="Dark theme">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+        <a class="cart-link" href="#cart">Cart <span class="badge" id="cart-count">0</span><span class="visually-hidden"> items</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Gear for players and streamers</p>
+        <h1>Level up your setup</h1>
+        <p>From keyboards to chairs, build your dream gaming corner.</p>
+        <a class="button primary" href="#shop">Shop now</a>
+      </div>
+      <!-- Sunset and skyline drawn for this project -->
+      <svg class="horizon" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle class="sun" cx="720" cy="150" r="105"/>
+        <path class="city" d="M0 180v-50h60v-30h45v45h40V70h50v75h55v-35h70v40h90v-20h45v25h120v-15h60v20h130v-25h50v-40h40v55h60v-30h75v35h55V95h45v50h50v-25h60v60z"/>
+      </svg>
+    </section>
+
+    <section class="wrap shop" id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title">Products</h2>
+
+      <div class="controls">
+        <div>
+          <label for="search" class="visually-hidden">Search products</label>
+          <input type="search" id="search" placeholder="Search gear, e.g. headset" autocomplete="off">
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <p class="result-count" id="result-count" role="status"></p>
+      <ul class="products" id="products"></ul>
+    </section>
+
+    <section class="wrap cart" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title" tabindex="-1">Your cart</h2>
+      <p class="empty" id="cart-empty">Your cart is empty. Add some gear to get started.</p>
+
+      <div class="cart-layout" id="cart-content" hidden>
+        <table>
+          <caption class="visually-hidden">Items in your cart</caption>
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Total</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr>
+          </thead>
+          <tbody id="cart-rows"></tbody>
+        </table>
+
+        <aside class="summary" aria-label="Order summary">
+          <dl>
+            <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+            <div><dt>Delivery</dt><dd id="delivery"></dd></div>
+            <div class="grand"><dt>Grand total</dt><dd id="total"></dd></div>
+          </dl>
+          <p class="delivery-hint" id="delivery-hint"></p>
+          <button type="button" class="button primary" id="checkout">Preview checkout</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Jadeforge Gear is a made-up shop created for an internship project. Products and prices are not real, and nothing is sold.</p>
+  </footer>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <dialog id="preview" aria-labelledby="preview-title">
+    <p class="demo-tag">Demo only: no payment is taken and no order is placed</p>
+    <h2 id="preview-title">Checkout preview</h2>
+    <ul id="preview-items"></ul>
+    <dl>
+      <div><dt>Subtotal</dt><dd id="preview-subtotal"></dd></div>
+      <div><dt>Delivery</dt><dd id="preview-delivery"></dd></div>
+      <div class="grand"><dt>Grand total</dt><dd id="preview-total"></dd></div>
+    </dl>
+    <div class="dialog-actions">
+      <button type="button" class="button" id="preview-close">Back to cart</button>
+      <button type="button" class="button primary" id="preview-finish">Finish demo and empty cart</button>
+    </div>
+  </dialog>
+
+  <noscript><p>This shop needs JavaScript to be switched on.</p></noscript>
+</body>
+</html>
