@@ -1,0 +1,177 @@
+/* ---------- Colours: clear sky (default) ---------- */
+:root {
+  --sky-top: #b9e0ff;
+  --sky-bottom: #f4faff;
+  --puff: rgba(255, 255, 255, 0.85);
+  --card: rgba(255, 255, 255, 0.82);
+  --card-soft: #e9f5ff;
+  --line: #b5d6f0;
+  --text: #0c2a45;
+  --muted: #42627d;
+  --accent: #0b5fb0;
+  --accent-ink: #ffffff;
+  --error: #a3221b;
+  --shadow: rgba(23, 92, 150, 0.18);
+  --cloud: #ffffff;
+  --cloud-line: #6f9cc4;
+  color-scheme: light;
+}
+
+/* ---------- Colours: storm mode (dark navy) ---------- */
+:root[data-theme="dark"] {
+  --sky-top: #1b2a4a;
+  --sky-bottom: #060b18;
+  --puff: rgba(92, 112, 155, 0.35);
+  --card: rgba(19, 31, 58, 0.85);
+  --card-soft: #1b2c52;
+  --line: #304677;
+  --text: #e8effc;
+  --muted: #a9badb;
+  --accent: #82c3ff;
+  --accent-ink: #06142a;
+  --error: #ffaaa3;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --cloud: #8798bd;
+  --cloud-line: #c0cdec;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(var(--sky-top), var(--sky-bottom) 85%) fixed var(--sky-bottom);
+  color: var(--text);
+  font: 1.05rem/1.5 "Outfit", system-ui, sans-serif;
+}
+
+/* Soft clouds that drift slowly behind the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10% -20% 40%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 22% 24% at 18% 28%, var(--puff), transparent),
+    radial-gradient(ellipse 26% 20% at 32% 22%, var(--puff), transparent),
+    radial-gradient(ellipse 24% 26% at 76% 40%, var(--puff), transparent),
+    radial-gradient(ellipse 20% 18% at 64% 18%, var(--puff), transparent);
+  animation: drift 40s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes drift { to { transform: translateX(8%); } }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page { width: min(920px, 100% - 2rem); margin-inline: auto; }
+h1, h2, p, dl, dd { margin: 0; }
+a { color: var(--accent); }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Top bar and switches ---------- */
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 1.25rem 0; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 700; }
+.switches { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+
+.units { display: flex; gap: 3px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.units button { min-width: 52px; min-height: 38px; background: none; border: 0; border-radius: 999px; color: var(--text); font-weight: 600; cursor: pointer; }
+.units button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.theme-switch { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.track { width: 52px; height: 28px; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.knob { display: block; width: 20px; height: 20px; border-radius: 50%; background: #f2a900; transition: transform 0.25s; }
+[data-theme="dark"] .knob { transform: translateX(24px); background: transparent; box-shadow: inset -7px -3px 0 #cfe3ff; }
+
+/* ---------- Search ---------- */
+h1 { margin: 1.5rem 0 1rem; text-align: center; font-size: clamp(1.8rem, 6vw, 2.8rem); font-weight: 700; line-height: 1.2; }
+.search { display: flex; gap: 0.5rem; max-width: 560px; margin-inline: auto; padding: 0.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px -12px var(--shadow); }
+.search input { flex: 1; min-width: 0; padding: 0.5rem 1rem; background: transparent; border: 0; border-radius: 999px; color: var(--text); }
+.search input::placeholder { color: var(--muted); }
+.search button { min-height: 46px; padding: 0.5rem 1.5rem; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.search button:disabled { opacity: 0.65; cursor: wait; }
+
+/* ---------- Status messages ---------- */
+.status { min-height: 1.6em; margin: 1rem 0; text-align: center; color: var(--muted); }
+.status.error { width: fit-content; max-width: 100%; margin-inline: auto; padding: 0.6rem 1.1rem; background: var(--card); border: 2px solid var(--error); border-radius: 12px; color: var(--error); font-weight: 600; }
+.status.loading::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5rem;
+  vertical-align: -0.15em;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* ---------- Current weather ---------- */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 18px 36px -18px var(--shadow); }
+.current { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; padding: clamp(1.25rem, 4vw, 2rem); }
+.current h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.25; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.temperature { font-size: clamp(3.6rem, 14vw, 6rem); font-weight: 300; line-height: 1.15; }
+.condition { font-size: 1.3rem; font-weight: 600; color: var(--accent); }
+
+.details { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.details div { padding: 0.8rem 0.6rem; background: var(--card-soft); border-radius: 14px; text-align: center; }
+dt { color: var(--muted); font-size: 0.95rem; }
+dd { font-size: 1.35rem; font-weight: 600; }
+
+/* ---------- Icons ---------- */
+.icon { width: 56px; height: 56px; overflow: visible; }
+.icon.big { width: clamp(100px, 26vw, 180px); height: clamp(100px, 26vw, 180px); }
+.sun { fill: #f5a800; }
+.ray { fill: none; stroke: #f5a800; stroke-width: 4; stroke-linecap: round; }
+.moon { fill: #f0c94a; }
+.cloud { fill: var(--cloud); stroke: var(--cloud-line); stroke-width: 2.500; }
+.cloud.back { opacity: 0.6; }
+.rain { fill: none; stroke: #2b8be0; stroke-width: 4; stroke-linecap: round; }
+.snow { fill: none; stroke: var(--cloud-line); stroke-width: 6; stroke-linecap: round; }
+.mist { fill: none; stroke: var(--cloud-line); stroke-width: 4; stroke-linecap: round; }
+.bolt { fill: #ffbf1f; }
+
+/* ---------- Forecast ---------- */
+#forecast-title { margin: 2rem 0 0.75rem; font-size: 1.35rem; }
+.forecast { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.day { display: grid; justify-items: center; align-content: start; gap: 0.3rem; padding: 1rem 0.5rem; text-align: center; }
+.day-name { font-weight: 700; }
+.day-date, .day-text { color: var(--muted); font-size: 0.95rem; line-height: 1.3; }
+.high { font-size: 1.4rem; font-weight: 600; }
+.low { color: var(--muted); }
+
+footer { padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Phones: forecast becomes a list ---------- */
+@media (max-width: 640px) {
+  .forecast { grid-template-columns: minmax(0, 1fr); }
+  .day {
+    grid-template-columns: 3.6rem 44px minmax(0, 1fr) auto;
+    grid-template-areas: "name icon text high" "date icon text low";
+    align-items: center;
+    justify-items: start;
+    gap: 0 0.6rem;
+    padding: 0.75rem 0.8rem;
+    text-align: left;
+  }
+  .day-name { grid-area: name; }
+  .day-date { grid-area: date; }
+  .day .icon { grid-area: icon; width: 44px; height: 44px; }
+  .day-text { grid-area: text; }
+  .high { grid-area: high; justify-self: end; }
+  .low { grid-area: low; justify-self: end; }
+}
+
+@media (max-width: 420px) {
+  .current { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .details { width: 100%; grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search any city for its current weather and a five-day forecast.">
+  <title>Weather Forecast App</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Apply the saved theme before the page is drawn, so it does not flash -->
+  <script>
+    try {
+      if (localStorage.getItem("weatherTheme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch (e) {}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Weather icons, drawn once here and reused by the script -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <defs>
+      <path id="cloud" d="M18 48a11 11 0 0 1-1-22 16 16 0 0 1 30-3 12.500 12.500 0 0 1 0 25z"/>
+    </defs>
+    <symbol id="i-clear-day" viewBox="0 0 64 64">
+      <circle class="sun" cx="32" cy="32" r="13"/>
+      <path class="ray" d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/>
+    </symbol>
+    <symbol id="i-clear-night" viewBox="0 0 64 64">
+      <path class="moon" d="M40 8a25 25 0 1 0 16 38A21 21 0 0 1 40 8z"/>
+    </symbol>
+    <symbol id="i-partly-day" viewBox="0 0 64 64">
+      <circle class="sun" cx="43" cy="20" r="11"/>
+      <path class="ray" d="M43 2v4M58 20h4M54 9l3-3M28 6l3 3M54 31l3 3"/>
+      <use href="#cloud" class="cloud" y="6"/>
+    </symbol>
+    <symbol id="i-partly-night" viewBox="0 0 64 64">
+      <path class="moon" d="M46 4a15 15 0 1 0 14 21A13 13 0 0 1 46 4z"/>
+      <use href="#cloud" class="cloud" y="6"/>
+    </symbol>
+    <symbol id="i-cloudy" viewBox="0 0 64 64">
+      <use href="#cloud" class="cloud back" x="9" y="-6"/>
+      <use href="#cloud" class="cloud" x="-3" y="6"/>
+    </symbol>
+    <symbol id="i-fog" viewBox="0 0 64 64">
+      <use href="#cloud" class="cloud" y="-8"/>
+      <path class="mist" d="M10 47h44M16 55h36"/>
+    </symbol>
+    <symbol id="i-drizzle" viewBox="0 0 64 64">
+      <use href="#cloud" class="cloud" y="-6"/>
+      <path class="rain" d="M22 49v3M33 53v3M44 49v3"/>
+    </symbol>
+    <symbol id="i-rain" viewBox="0 0 64 64">
+      <use href="#cloud" class="cloud" y="-6"/>
+      <path class="rain" d="M23 48l-5 12M35 48l-5 12M47 48l-5 12"/>
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 64 64">
+      <use href="#cloud" class="cloud" y="-6"/>
+      <path class="snow" d="M21 49h.1M32 53h.1M43 49h.1M26 59h.1M39 60h.1"/>
+    </symbol>
+    <symbol id="i-storm" viewBox="0 0 64 64">
+      <use href="#cloud" class="cloud" y="-8"/>
+      <path class="bolt" d="M35 36 22 52h9l-3 11 15-18h-9l5-9z"/>
+    </symbol>
+  </svg>
+
+  <div class="page">
+    <header class="topbar">
+      <p class="brand"><img src="favicon.svg" alt="" width="40" height="40"> Weather Forecast</p>
+      <div class="switches">
+        <div class="units" role="group" aria-label="Temperature unit">
+          <button type="button" data-unit="c" aria-pressed="true">°C</button>
+          <button type="button" data-unit="f" aria-pressed="false">°F</button>
+        </div>
+        <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false">
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+          <span>Storm mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <h1>What’s the weather like?</h1>
+
+      <form class="search" id="form" role="search" novalidate>
+        <label for="city" class="visually-hidden">City name</label>
+        <input type="search" id="city" maxlength="80" list="suggestions" autocomplete="off" placeholder="Search a city, e.g. Chennai">
+        <datalist id="suggestions"></datalist>
+        <button type="submit" id="search-button">Search</button>
+      </form>
+
+      <p class="status" id="status" role="status"></p>
+
+      <div id="results" hidden>
+        <section class="card current" aria-labelledby="place">
+          <div>
+            <h2 id="place"></h2>
+            <p class="muted" id="updated"></p>
+            <p class="temperature" id="temperature"></p>
+            <p class="condition" id="condition"></p>
+          </div>
+          <svg class="icon big" aria-hidden="true"><use id="current-icon"></use></svg>
+          <dl class="details">
+            <div><dt>Feels like</dt><dd id="feels"></dd></div>
+            <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+            <div><dt>Wind speed</dt><dd id="wind"></dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="forecast-title">
+          <h2 id="forecast-title">5-day forecast</h2>
+          <ul class="forecast" id="forecast"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
+    </footer>
+  </div>
+
+  <noscript><p>This weather dashboard needs JavaScript to be switched on.</p></noscript>
+</body>
+</html>
