@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quest Journal: a to-do list with notes, light and dark themes, saved in your browser.">
+  <title>Quest Journal | To-Do List</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Choose the theme before the page is drawn, so it does not flash the wrong colour -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("questTheme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = "dark"; // dark is the default until the visitor picks light
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="journal">
+    <header class="masthead">
+      <div>
+        <h1>Quest Journal</h1>
+        <p class="today" id="today"></p>
+      </div>
+      <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="true">
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        <span>Dark theme</span>
+      </button>
+    </header>
+
+    <form class="new-quest" id="form" novalidate>
+      <label for="text">New quest</label>
+      <input type="text" id="text" maxlength="120" placeholder="What needs to be done?" autocomplete="off">
+
+      <label for="note">Points to remember <small>(optional)</small></label>
+      <textarea id="note" rows="2" maxlength="500" placeholder="Details, reminders, links…"></textarea>
+
+      <p class="error" id="error" role="alert"></p>
+      <button type="submit" class="btn primary">Add quest</button>
+    </form>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">Your quests</h2>
+
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+      <div class="toolbar">
+        <p id="count" aria-live="polite"></p>
+        <div class="filters" id="filters" role="group" aria-label="Show tasks">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+      </div>
+
+      <ul class="quests" id="list"></ul>
+      <p class="empty" id="empty"></p>
+
+      <button type="button" class="btn" id="clear" hidden>Clear completed</button>
+    </section>
+
+    <footer>
+      <p>Your quests are saved in this browser only.</p>
+    </footer>
+  </main>
+
+  <noscript><p class="empty">This to-do list needs JavaScript to be switched on.</p></noscript>
+</body>
+</html>
