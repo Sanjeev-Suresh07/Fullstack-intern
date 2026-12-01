@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jadeforge AI is a made-up game development AI. Compare the Free, Pro and Max plans.">
+  <title>Jadeforge AI | Plans and Pricing</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Apply the saved theme before the page is drawn, so it does not flash -->
+  <script>
+    try {
+      if (localStorage.getItem("jadeforgeTheme") === "light") document.documentElement.dataset.theme = "light";
+    } catch (e) {}
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#pricing">Skip to pricing</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      Jadeforge <span>AI</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#pricing">Pricing</a>
+      <a href="#stages">How it helps</a>
+      <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="true" aria-label="Dark theme">
+        <span class="knob" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Game development AI</p>
+        <h1>Build your game with an AI that <em>levels up</em> with you.</h1>
+        <p class="lead">From your first prototype to your launch build, Jadeforge helps you design, code and polish games with ease.</p>
+        <a class="button solid" href="#pricing">See the plans</a>
+      </div>
+
+      <figure class="chat">
+        <figcaption>Jadeforge assistant <small>example</small></figcaption>
+        <p class="bubble you">Give my platformer a double jump.</p>
+        <p class="bubble ai">Done. I added a jump counter that resets when the player lands:</p>
+        <pre><code>if jump_pressed and jumps &lt; 2:
+    velocity.y = JUMP_FORCE
+    jumps += 1</code></pre>
+      </figure>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Choose your plan</h2>
+      <p class="sub">Start for free. Upgrade when your game grows.</p>
+
+      <div class="billing" role="group" aria-label="Billing period">
+        <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-period="yearly" aria-pressed="false">Yearly <span class="save">Save 20%</span></button>
+      </div>
+      <p class="visually-hidden" id="billing-status" role="status"></p>
+
+      <div class="plans">
+        <article class="plan" aria-labelledby="free-name">
+          <h3 id="free-name">Free</h3>
+          <p class="who">For trying out your first idea.</p>
+          <p class="cost">
+            <span class="price" data-monthly="0" data-yearly="0">$0</span>
+            <span class="unit">per month</span>
+          </p>
+          <p class="note">No payment needed</p>
+          <button type="button" class="button" data-plan="Free">Start for free</button>
+          <ul>
+            <li>AI chatbot for game questions</li>
+            <li>50 AI messages a day</li>
+            <li>Basic code and story helpers</li>
+            <li>1 game project</li>
+            <li>Community support</li>
+          </ul>
+        </article>
+
+        <article class="plan popular" aria-labelledby="pro-name">
+          <p class="ribbon">Popular</p>
+          <h3 id="pro-name">Pro</h3>
+          <p class="who">For developers building a complete game.</p>
+          <p class="cost">
+            <span class="price" data-monthly="20" data-yearly="192">$20</span>
+            <span class="unit">per month</span>
+          </p>
+          <p class="note">Billed every month</p>
+          <button type="button" class="button solid" data-plan="Pro">Choose Pro</button>
+          <ul>
+            <li>Everything in Free</li>
+            <li>All creation tools: code, art, levels, sound and dialogue</li>
+            <li>1,000 AI messages a day</li>
+            <li>10 game projects</li>
+            <li>Email support</li>
+          </ul>
+        </article>
+
+        <article class="plan value" aria-labelledby="max-name">
+          <p class="ribbon">Best Value</p>
+          <h3 id="max-name">Max</h3>
+          <p class="who">For studios and serious creators.</p>
+          <p class="cost">
+            <span class="price" data-monthly="100" data-yearly="960">$100</span>
+            <span class="unit">per month</span>
+          </p>
+          <p class="note">Billed every month</p>
+          <button type="button" class="button gold" data-plan="Max">Go Max</button>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Elite game templates from other creators</li>
+            <li>10,000 AI messages a day</li>
+            <li>Unlimited game projects</li>
+            <li>Priority support</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <section class="stages" id="stages" aria-labelledby="stages-title">
+      <h2 id="stages-title">Help at every stage</h2>
+      <ol>
+        <li><h3>Early</h3><p>Turn a rough idea into a design plan and a playable prototype.</p></li>
+        <li><h3>Middle</h3><p>Write gameplay code, build levels and create art and sound.</p></li>
+        <li><h3>Late</h3><p>Find bugs, balance difficulty and prepare your launch.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Jadeforge AI is a made-up product created for an internship project. Prices are not real and nothing is sold.</p>
+  </footer>
+</body>
+</html>
